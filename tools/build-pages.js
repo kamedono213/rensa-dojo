@@ -68,7 +68,7 @@ const files = [];
 const hash = crypto.createHash('sha1');
 files.sort().forEach(f => hash.update(f).update(fs.readFileSync(path.join(OUT, f))));
 const version = hash.digest('hex').slice(0, 10);
-const precache = ['./', ...files.filter(f => f !== 'index.html')];
+const precache = ['./', ...files.filter(f => !f.startsWith('bgm/') && f !== 'index.html')];
 const libs = [];
 fs.writeFileSync(path.join(OUT, 'sw.js'), `// 自動生成(tools/build-pages.js)。手で編集しない。
 const CACHE = 'rd-${version}';
@@ -83,6 +83,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
+  if (url.pathname.includes('/bgm/')) return; // 曲は そのまま(途中からの 読みこみを こわさない)
   // Google Fonts は使うたびに保存(オフラインでは代わりの書体で表示)
   const isFont = url.host === 'fonts.googleapis.com' || url.host === 'fonts.gstatic.com';
   e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(hit => {

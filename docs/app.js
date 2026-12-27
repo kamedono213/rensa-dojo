@@ -515,6 +515,7 @@ function home() {
       <button class="item free" id="free"><span class="n">▶</span><span><b>かるくプレイ</b><span class="small muted">自由に積んで連鎖をねらう(最高 ${record.max}れんさ)</span></span><span></span></button></div>
     <div class="card"><b>連鎖のコツ</b>${TIPS.map(t => `<p class="tip small">${t}</p>`).join('')}</div>
     <p class="small muted">操作: ◀▶ 移動 / ⟲⟳ 回転 / ▼ 少し下 / ⤓ 落とす。パソコンは ←→ 移動、↑・X・Z 回転、↓、スペースで落とす。</p>
+    ${MUSIC_CREDIT}
   </div>`;
   $app.querySelectorAll('[data-l]').forEach(b => b.onclick = () => lesson(b.dataset.l));
   $app.querySelector('#free').onclick = freePlay;

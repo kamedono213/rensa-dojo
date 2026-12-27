@@ -11,3 +11,9 @@
 ## 開発
 - `node serve.js` → http://localhost:5401
 - `node tools/make-icons.js` / `node tools/build-pages.js` → docs/
+
+## BGM(2026-12-27)
+- 6曲。`app/bgm.js`。全部の画面で6曲をまぜる
+- 曲のファイルは `bgm/`、曲名・作者・規約は `自作ゲーム\_BGM倉庫\曲一覧.md`。**ほかのゲームと同じ曲は使わない**。曲を足す・かえる時はその表も直す
+- 同じ場面の曲をまぜて、続けて同じ曲を出さない。使う時に1曲ずつ読む(Service Worker の先読みには入れない・`/bgm/` は素通し)
+- 点検は消音で(見本 `GensoApp\tools\pw.js`)
